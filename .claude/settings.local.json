@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ant beta:skills list --source anthropic)",
+      "Bash(command -v ant beta)"
+    ]
+  }
+}

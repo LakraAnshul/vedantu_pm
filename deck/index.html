@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guardian Mode — YouTube × DPDP Act 2023 · Product Thinking Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0B0B10; --ink2:#15151D;
+    --red:#FF0033; --red600:#E4002B; --redtint:#FFE7EC;
+    --safe:#0FB5A6; --safe600:#0A8F84; --safetint:#E1F7F4;
+    --amber:#F59E0B; --ambertint:#FEF3E2;
+    --slate900:#0F172A; --slate700:#334155; --slate600:#475569; --slate500:#64748B; --slate400:#94A3B8;
+    --line:#E8EAF0; --line2:#EEF0F5; --soft:#F6F7FA; --paper:#FFFFFF;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+    --shadow2:0 20px 60px rgba(15,23,42,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html,body{background:#4a4a55;font-family:'Inter',-apple-system,system-ui,sans-serif;color:var(--slate900);}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:26px;padding:34px 18px 60px;}
+
+  .slide{scroll-margin-top:34px;
+    position:relative;width:1280px;height:720px;background:var(--paper);
+    overflow:hidden;border-radius:18px;box-shadow:var(--shadow2);
+    padding:34px 70px 54px;display:flex;flex-direction:column;
+  }
+  .slide.pad-tight{padding:34px 64px 50px;}
+
+  /* running header — sits inside the uniform top margin */
+  .rh{position:absolute;top:28px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;
+     font-size:12.5px;letter-spacing:.02em;color:var(--slate400);font-weight:600;}
+  .rh .brand{display:flex;align-items:center;gap:9px;color:var(--slate600);}
+  .rh .brand .dot{width:22px;height:22px;border-radius:7px;background:var(--red);display:grid;place-items:center;}
+  .rh .brand .dot svg{width:12px;height:12px;}
+  .rh .pg{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--slate400);}
+
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--red600);}
+  .kicker.safe{color:var(--safe600);}
+  .kicker .bar{width:24px;height:3px;border-radius:2px;background:currentColor;}
+
+  h1.title{font-size:40px;line-height:1.06;font-weight:800;letter-spacing:-.022em;color:var(--ink);}
+  h2.h{font-size:33px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--ink);}
+  .lead{font-size:16px;line-height:1.5;color:var(--slate600);font-weight:450;max-width:70ch;}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;
+     font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.01em;background:var(--redtint);color:var(--red600);white-space:nowrap;}
+  .chip.safe{background:var(--safetint);color:var(--safe600);}
+  .chip.slate{background:var(--soft);color:var(--slate600);}
+  .chip.amber{background:var(--ambertint);color:#B45309;}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);}
+  .card.soft{background:var(--soft);border-color:var(--line2);box-shadow:none;}
+  .card h3{font-size:15.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px;color:var(--ink);display:flex;align-items:center;gap:8px;}
+  .card p{font-size:13px;line-height:1.5;color:var(--slate600);}
+  .card .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;}
+  .ic.red{background:var(--redtint);color:var(--red600);} .ic.safe{background:var(--safetint);color:var(--safe600);}
+  .ic.amber{background:var(--ambertint);color:#B45309;} .ic.slate{background:#EEF1F6;color:var(--slate600);}
+  .ic svg{width:16px;height:16px;}
+
+  ul.ticks{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  ul.ticks li{position:relative;padding-left:22px;font-size:13px;line-height:1.45;color:var(--slate700);}
+  ul.ticks li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:4px;
+     background:var(--safetint);border:2px solid var(--safe);}
+  ul.ticks.red li::before{background:var(--redtint);border-color:var(--red);}
+  ul.ticks li b{color:var(--slate900);font-weight:700;}
+
+  table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+  table.tbl th{text-align:left;font-weight:800;color:var(--slate500);font-size:11px;letter-spacing:.06em;
+     text-transform:uppercase;padding:0 13px 8px;border-bottom:2px solid var(--line);}
+  table.tbl td{padding:8px 13px;border-bottom:1px solid var(--line2);color:var(--slate700);line-height:1.38;vertical-align:top;}
+  table.tbl tr:last-child td{border-bottom:none;}
+  table.tbl td b{color:var(--slate900);}
+
+  .grid{display:grid;gap:16px;}
+  .flex{display:flex;} .col{display:flex;flex-direction:column;}
+  .spacer{flex:1 1 auto;}
+
+  /* cover */
+  .cover{background:radial-gradient(1200px 620px at 78% -10%,#241016 0%,#0B0B10 46%),var(--ink);color:#fff;padding:0;}
+  .cover .inner{position:relative;z-index:2;height:100%;padding:70px 78px;display:flex;flex-direction:column;}
+  .cover .glow{position:absolute;inset:0;z-index:1;
+     background:
+       radial-gradient(520px 320px at 88% 84%,rgba(15,181,166,.16),transparent 70%),
+       radial-gradient(560px 340px at 10% 30%,rgba(255,0,51,.16),transparent 70%);}
+  .cover .mesh{position:absolute;inset:0;z-index:1;opacity:.5;
+     background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+     background-size:44px 44px;mask-image:radial-gradient(700px 500px at 70% 60%,#000,transparent 80%);}
+  .cover .logo{display:flex;align-items:center;gap:11px;font-weight:700;color:#E7E9F2;font-size:14.5px;letter-spacing:.01em;}
+  .cover .logo .pill{width:30px;height:30px;border-radius:9px;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 18px rgba(255,0,51,.4);}
+  .cover .logo .pill svg{width:16px;height:16px;}
+  .cover h1{font-size:66px;line-height:1.0;font-weight:900;letter-spacing:-.03em;color:#fff;}
+  .cover h1 .accent{background:linear-gradient(92deg,#FF3D63,#FF9A3D);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cover .sub{font-size:19px;line-height:1.45;color:#AAB1C4;font-weight:450;max-width:60ch;}
+  .cover .tags{display:flex;gap:10px;flex-wrap:wrap;}
+  .cover .tag{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);
+     color:#D8DCEA;font-size:12.5px;font-weight:600;backdrop-filter:blur(6px);}
+  .cover .meta{display:flex;gap:34px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;}
+  .cover .meta .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7C86A0;font-weight:700;margin-bottom:5px;}
+  .cover .meta .v{font-size:14.5px;color:#EAECF4;font-weight:600;}
+
+  /* section divider */
+  .divider{background:linear-gradient(135deg,#0B0B10,#171029);color:#fff;justify-content:center;}
+  .divider .big{font-size:120px;font-weight:900;letter-spacing:-.04em;line-height:1;opacity:.14;position:absolute;top:40px;right:64px;}
+  .divider h2{font-size:46px;font-weight:900;letter-spacing:-.028em;color:#fff;}
+  .divider p{font-size:17px;color:#A7AEC4;max-width:62ch;line-height:1.5;}
+
+  .statbox{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper);box-shadow:var(--shadow);}
+  .statbox .n{font-family:'JetBrains Mono',monospace;font-size:29px;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+  .statbox .n.red{color:var(--red600);} .statbox .n.safe{color:var(--safe600);}
+  .statbox .l{font-size:11.5px;color:var(--slate500);font-weight:600;margin-top:3px;line-height:1.35;}
+  .statbox.sm{padding:11px 15px;}
+  .statbox.sm .n{font-size:23px;}
+  .statbox.sm .l{font-size:10.5px;margin-top:2px;line-height:1.3;}
+  table.tbl.compact td{padding:6px 13px;}
+  table.tbl.compact th{padding-bottom:7px;}
+
+  .flow{display:flex;align-items:stretch;gap:0;}
+  .flow .step{flex:1;position:relative;padding:16px 16px 16px 20px;background:var(--soft);border:1px solid var(--line2);}
+  .flow .step:first-child{border-radius:12px 0 0 12px;}
+  .flow .step:last-child{border-radius:0 12px 12px 0;}
+  .flow .step .num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--safe600);}
+  .flow .step h4{font-size:13.5px;font-weight:800;margin:3px 0 4px;color:var(--ink);letter-spacing:-.01em;}
+  .flow .step p{font-size:11.5px;color:var(--slate600);line-height:1.4;}
+  .flow .arrow{align-self:center;flex:0 0 22px;display:grid;place-items:center;color:var(--slate400);}
+
+  .legend{display:flex;gap:18px;font-size:11.5px;color:var(--slate500);font-weight:600;align-items:center;}
+  .legend .k{display:flex;align-items:center;gap:6px;}
+  .legend .sw{width:11px;height:11px;border-radius:3px;}
+
+  .note{font-size:11px;color:var(--slate400);font-weight:500;}
+  .footy{position:absolute;bottom:24px;left:70px;right:70px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--slate400);font-weight:600;}
+  .legendline{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--slate400);font-weight:600;}
+  .legendline .sg{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--slate600);background:var(--soft);padding:1px 7px;border-radius:5px;}
+
+  b.hl{color:var(--red600);} b.hs{color:var(--safe600);}
+
+  @media print{
+    html,body{background:#fff;}
+    .deck{gap:0;padding:0;}
+    .slide{border-radius:0;box-shadow:none;page-break-after:always;break-after:page;}
+    @page{size:1280px 720px;margin:0;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ============ COVER ============ -->
+  <section id="s1" class="slide cover">
+    <div class="glow"></div><div class="mesh"></div>
+    <div class="inner">
+      <div class="logo">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/></svg></span>
+        YouTube&nbsp;·&nbsp;Data &amp; Privacy
+      </div>
+      <div class="spacer"></div>
+      <div class="kicker" style="color:#FF8AA0;margin-bottom:18px;"><span class="bar" style="background:#FF3D63"></span>Product Thinking Deck · DPDP Act 2023</div>
+      <h1>Guardian&nbsp;Mode<br><span class="accent">for young YouTube users.</span></h1>
+      <p class="sub" style="margin-top:22px;">Bringing YouTube (India) into line with the Digital Personal Data Protection Act, 2023 — verifiable parental consent and a safe, non-tracking experience for under-18s, without breaking the product for everyone else.</p>
+      <div class="tags" style="margin-top:26px;">
+        <span class="tag">Sec 9 · Children&rsquo;s data</span>
+        <span class="tag">Sec 5–6 · Consent &amp; notice</span>
+        <span class="tag">Sec 8(7) · Erasure</span>
+        <span class="tag">Sec 11–13 · Data rights</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="meta">
+        <div><div class="k">Deliverable</div><div class="v">Product Thinking Deck + Clickable Prototype</div></div>
+        <div><div class="k">Prepared for</div><div class="v">Team Vedantu · PM Intern Case Study</div></div>
+        <div><div class="k">Scope</div><div class="v">Children&rsquo;s data &amp; parental consent</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1 · PROBLEM STATEMENT ============ -->
+  <section id="s2" class="slide">
+    <div class="rh">
+      <div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div>
+      <div class="pg">01 / 12</div>
+    </div>
+    <div style="margin-top:36px;">
+      <div class="kicker"><span class="bar"></span>Problem Statement</div>
+      <h2 class="h" style="margin-top:12px;max-width:24ch;">YouTube&rsquo;s core loop is exactly what the DPDP Act bans for children.</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:1.15fr 1fr;margin-top:24px;gap:22px;flex:1;">
+      <div class="col" style="gap:14px;">
+        <div class="card">
+          <h3><span class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>The focus</h3>
+          <p><b>Product:</b> YouTube (India). <b>Slice:</b> how YouTube identifies which users are children (under-18) and obtains <b>verifiable parental consent</b> before processing their data — then switches them into a mode with <b>no behavioural tracking and no targeted ads</b>. Today the only gate is a self-declared date of birth at sign-up: unverified, and with no parental-consent step on the main app.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>Why it matters</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:2px;">
+            <div><div style="font-weight:800;font-size:12.5px;color:var(--red600)">Legal — severe</div><p style="font-size:11.5px;color:var(--slate600);line-height:1.4;margin-top:2px;">Sec 9 breach → up to <b>₹200 crore</b> (Schedule, entry 3). Burden of proving consent sits on the company (Sec 6(10)).</p></div>
+            <div><div style="font-weight:800;font-size:12.5px;color:var(--amber)">Child well-being</div><p style="font-size:11.5px;color:var(--slate600);line-height:1.4;margin-top:2px;">Sec 9(2) bars processing likely to cause a <b>detrimental effect</b> on a child — watch-time loops are the mechanism under scrutiny.</p></div>
+            <div><div style="font-weight:800;font-size:12.5px;color:var(--safe600)">User trust</div><p style="font-size:11.5px;color:var(--slate600);line-height:1.4;margin-top:2px;">Parents are the decision-makers. A respectful consent flow is a retention &amp; trust asset post-DPDP.</p></div>
+            <div><div style="font-weight:800;font-size:12.5px;color:var(--slate700)">Scale</div><p style="font-size:11.5px;color:var(--slate600);line-height:1.4;margin-top:2px;">Tens of millions of Indian minors — tiny friction changes have outsized aggregate impact.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="card soft" style="display:flex;flex-direction:column;">
+        <h3><span class="ic slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>Assumptions I&rsquo;ve made</h3>
+        <ol style="list-style:none;counter-reset:a;display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+          <li style="counter-increment:a;position:relative;padding-left:26px;font-size:11.8px;line-height:1.4;color:var(--slate700)"><span style="position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red600);font-size:11px">1</span>&ldquo;<b>Child&rdquo; = under 18</b>, per Sec 2(f) — not 13. Age assurance must split under-18 from 18+.</li>
+          <li style="counter-increment:a;position:relative;padding-left:26px;font-size:11.8px;line-height:1.4;color:var(--slate700)"><span style="position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red600);font-size:11px">2</span>I design to the Act as passed &amp; the tighter Draft DPDP Rules (2025); I do <b>not</b> rely on a future Sec 9(4)/9(5) carve-out.</li>
+          <li style="counter-increment:a;position:relative;padding-left:26px;font-size:11.8px;line-height:1.4;color:var(--slate700)"><span style="position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red600);font-size:11px">3</span>YouTube is a <b>Significant Data Fiduciary</b> (Sec 10) → DPO, audits &amp; DPIA obligations apply.</li>
+          <li style="counter-increment:a;position:relative;padding-left:26px;font-size:11.8px;line-height:1.4;color:var(--slate700)"><span style="position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red600);font-size:11px">4</span>Baseline today = self-declared DOB, no verification, no parental consent on main YouTube. YouTube Kids is separate &amp; low-adoption for teens.</li>
+          <li style="counter-increment:a;position:relative;padding-left:26px;font-size:11.8px;line-height:1.4;color:var(--slate700)"><span style="position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red600);font-size:11px">5</span>I treat <b>recommendations + ad personalisation</b> as &ldquo;behavioural monitoring&rdquo; under Sec 9(3) — the conservative reading.</li>
+          <li style="counter-increment:a;position:relative;padding-left:26px;font-size:11.8px;line-height:1.4;color:var(--slate700)"><span style="position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red600);font-size:11px">6</span>Scope = <b>India users</b> (Sec 3). Public info &amp; <b>mock data</b>; metric targets are illustrative.</li>
+        </ol>
+        <div class="spacer"></div>
+        <div class="chip slate" style="margin-top:12px;align-self:flex-start;">Tight scope chosen: depth on the hardest problem &gt; breadth</div>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Problem Statement</span></div>
+  </section>
+
+  <!-- ============ 2 · THE LAW IN ONE VIEW ============ -->
+  <section id="s3" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">02 / 12</div></div>
+    <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div class="kicker"><span class="bar"></span>The law, translated to product duties</div>
+        <h2 class="h" style="margin-top:10px;">What the DPDP Act forces this product to do</h2>
+        <div class="legendline" style="margin-top:8px;"><span class="sg">Sec</span> = a Section (clause) of the DPDP Act, 2023 — e.g. <span class="sg">Sec 9(3)</span> is Section&nbsp;9, sub-clause&nbsp;(3).</div>
+      </div>
+      <div class="chip amber">Sec 9 is the sharpest — bans, not just consent</div>
+    </div>
+    <div class="card" style="margin-top:12px;padding:6px 8px;flex:1;">
+      <table class="tbl compact">
+        <thead><tr><th style="width:28%">Provision</th><th style="width:17%">Section</th><th>What the product must do</th></tr></thead>
+        <tbody>
+          <tr><td><b>Notice + free, specific, informed, unambiguous consent</b> with clear affirmative action, limited to necessary data</td><td><span class="chip">Sec 5, Sec 6(1)</span></td><td>No pre-ticked boxes, no bundling. Purpose-specific consent (the telemedicine contact-list illustration).</td></tr>
+          <tr><td><b>Withdraw consent as easily as it was given</b></td><td><span class="chip">Sec 6(4)</span></td><td>One-tap manage / withdraw — not buried in settings.</td></tr>
+          <tr><td><b>Plain language + regional languages</b> (8th Schedule)</td><td><span class="chip">Sec 5(3), Sec 6(3)</span></td><td>Consent screens in English + Indian languages; DPO contact shown.</td></tr>
+          <tr><td><b>Erase when purpose served / consent withdrawn</b></td><td><span class="chip">Sec 8(7)</span></td><td>Retention limits &amp; auto-deletion; cause processors to erase too.</td></tr>
+          <tr><td><b>Access · correct · erase · grievance redressal</b></td><td><span class="chip">Sec 11–13</span></td><td>Self-serve &ldquo;my data&rdquo;, deletion, and an in-product complaint route.</td></tr>
+          <tr style="background:var(--redtint);"><td><b>Children (under 18):</b> verifiable parental consent; <b>no</b> behavioural tracking; <b>no</b> targeted ads; no detrimental processing</td><td><span class="chip">Sec 9(1)–(3)</span></td><td><b style="color:var(--red600)">The highest-stakes requirement</b> — it prohibits the default consumer-app business model for minors.</td></tr>
+          <tr><td><b>Burden of proof of consent is on the company</b></td><td><span class="chip">Sec 6(10)</span></td><td>Every consent must be logged, timestamped and provable.</td></tr>
+          <tr><td><b>Significant Data Fiduciary duties</b> — DPO, audit, DPIA</td><td><span class="chip">Sec 10</span></td><td>Governance wrapper around the whole flow.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="flex" style="gap:14px;margin-top:8px;">
+      <div class="statbox sm" style="flex:1;"><div class="n red">₹250cr</div><div class="l">Max penalty — security safeguards, Sec 8(5) (Schedule 1)</div></div>
+      <div class="statbox sm" style="flex:1;"><div class="n red">₹200cr</div><div class="l">Max penalty — children&rsquo;s-data breach, Sec 9 (Schedule 3)</div></div>
+      <div class="statbox sm" style="flex:1;"><div class="n">&lt;18</div><div class="l">Definition of &ldquo;child&rdquo; under Sec 2(f) — the whole teen base is in scope</div></div>
+      <div class="statbox sm" style="flex:1;"><div class="n safe">1&nbsp;guardian</div><div class="l">Parent is the Data Principal for a child, Sec 2(j)(i)</div></div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>The law in one view</span></div>
+  </section>
+
+  <!-- ============ 3 · USER ============ -->
+  <section id="s4" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">03 / 12</div></div>
+    <div style="margin-top:36px;">
+      <div class="kicker safe"><span class="bar"></span>User</div>
+      <h2 class="h" style="margin-top:12px;">The person whose data is at stake — and who decides</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:22px;gap:16px;flex:1;">
+      <div class="card" style="display:flex;flex-direction:column;">
+        <div class="flex" style="gap:12px;align-items:center;margin-bottom:8px;">
+          <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#0FB5A6,#0A8F84);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;">P</div>
+          <div><div style="font-weight:800;font-size:15px;color:var(--ink)">Priya, 41</div><div style="font-size:11.5px;color:var(--safe600);font-weight:700;">PRIMARY · &ldquo;The Guardian&rdquo;</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--slate600);line-height:1.45;"><b style="color:var(--slate900)">Context:</b> Parent of Aarav (13). He watches 1–2 hrs/day on a shared phone &amp; smart TV — gaming, music, exam prep. She uses UPI &amp; WhatsApp comfortably, isn&rsquo;t tech-deep.</p>
+        <div style="height:1px;background:var(--line2);margin:11px 0;"></div>
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:6px;">Pain points today</div>
+        <ul class="ticks red"><li>No visibility into what data is collected on her child</li><li>She was <b>never asked to consent</b></li><li>Can&rsquo;t see or control recommendations / ads</li><li>YouTube Kids feels like extra work — so Aarav uses the main app</li></ul>
+        <div class="spacer"></div>
+        <div class="chip safe" style="margin-top:12px;align-self:flex-start;">Legally the Data Principal for her child · Sec 2(j)(i)</div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;">
+        <div class="flex" style="gap:12px;align-items:center;margin-bottom:8px;">
+          <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#FF3D63,#E4002B);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;">A</div>
+          <div><div style="font-weight:800;font-size:15px;color:var(--ink)">Aarav, 13</div><div style="font-size:11.5px;color:var(--red600);font-weight:700;">SECONDARY · &ldquo;The Teen&rdquo;</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--slate600);line-height:1.45;"><b style="color:var(--slate900)">Context:</b> Digitally fluent, mobile-first. Motivated to keep his feed &amp; recommendations. Highly friction-sensitive — an abrupt block makes him abandon&hellip; or lie.</p>
+        <div style="height:1px;background:var(--line2);margin:11px 0;"></div>
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:6px;">Pain points today</div>
+        <ul class="ticks red"><li>A hard wall kills his experience</li><li>He doesn&rsquo;t understand <b>why</b> he&rsquo;s blocked</li><li>He&rsquo;ll enter a <b>fake age</b> to escape it</li></ul>
+        <div class="spacer"></div>
+        <div class="chip" style="margin-top:12px;align-self:flex-start;">Design must keep him engaged, safely</div>
+      </div>
+      <div class="col" style="gap:16px;">
+        <div class="card" style="display:flex;flex-direction:column;">
+          <div class="flex" style="gap:12px;align-items:center;margin-bottom:8px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#94A3B8,#475569);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;">?</div>
+            <div><div style="font-weight:800;font-size:14.5px;color:var(--ink)">Rohan, 19</div><div style="font-size:11px;color:var(--slate500);font-weight:700;">GUARDRAIL · Mis-flagged adult</div></div>
+          </div>
+          <p style="font-size:11.8px;color:var(--slate600);line-height:1.45;">An 18+ user wrongly caught by age-assurance. Must recover in seconds, or we&rsquo;ve punished the majority to protect the minority.</p>
+        </div>
+        <div class="card soft" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:8px;">Why this group?</div>
+          <p style="font-size:12.5px;color:var(--slate700);line-height:1.5;">Children are where the law is <b>strictest</b> (bans, not just consent) and where the business-model conflict is <b>sharpest</b>. The highest legal risk and the highest trust upside <b class="hs">concentrate here</b> — and it&rsquo;s the exact problem Vedantu itself must solve for its student users.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>User</span></div>
+  </section>
+
+  <!-- ============ 4 · CURRENT EXPERIENCE ============ -->
+  <section id="s5" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">04 / 12</div></div>
+    <div style="margin-top:36px;">
+      <div class="kicker"><span class="bar"></span>Current Experience</div>
+      <h2 class="h" style="margin-top:12px;">Today: one unverified birthday holds up the entire compliance chain</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:0.9fr 1.1fr;margin-top:22px;gap:22px;flex:1;">
+      <div class="col" style="gap:14px;">
+        <div class="card soft">
+          <h3 style="font-size:14px;"><span class="ic slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></span>How it works now</h3>
+          <ul class="ticks" style="margin-top:4px;"><li><b>Collect:</b> self-declared birth <em>year</em> at sign-up; then watch &amp; search history, device, location, engagement.</li><li><b>Use:</b> that history powers recommendations &amp; ad personalisation — the core loop.</li><li><b>Consent:</b> a bundled Terms/Privacy acceptance — not purpose-specific, no separate provable event for a minor.</li><li><b>Children:</b> YouTube Kids is a separate app; on main YouTube there&rsquo;s <b>no verification &amp; no parental-consent step</b>.</li></ul>
+        </div>
+        <div class="card" style="border-color:#FCD9D9;background:linear-gradient(180deg,#FFF7F8,#fff);">
+          <h3 style="font-size:14px;"><span class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>Key risk points</h3>
+          <ul class="ticks red" style="margin-top:4px;"><li><b>Self-declared age is trivially bypassed</b> → the whole compliance chain rests on unverified data.</li><li><b>No parental consent</b> = direct Sec 9 breach → ₹200 cr exposure.</li><li>Turning personalisation off for minors threatens watch-time — <b>the tension the design must manage.</b></li></ul>
+        </div>
+      </div>
+      <div class="card" style="padding:8px 8px;display:flex;flex-direction:column;">
+        <div style="padding:12px 14px 4px;font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;"><span class="ic amber" style="width:26px;height:26px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 4 4 14-14"/><path d="M3 20h18" opacity=".0"/></svg></span>Where it falls short of DPDP</div>
+        <table class="tbl" style="margin-top:4px;">
+          <thead><tr><th>DPDP expectation</th><th style="width:20%">Section</th><th style="width:32%">Gap today</th></tr></thead>
+          <tbody>
+            <tr><td>Free, specific, informed, unambiguous consent</td><td><span class="chip">Sec 6(1)</span></td><td>Bundled ToS ≠ specific consent</td></tr>
+            <tr style="background:var(--redtint)"><td><b>Verifiable parental consent before processing a child&rsquo;s data</b></td><td><span class="chip">Sec 9(1)</span></td><td><b style="color:var(--red600)">Absent on main app</b></td></tr>
+            <tr style="background:var(--redtint)"><td><b>No behavioural monitoring / targeted ads to children</b></td><td><span class="chip">Sec 9(3)</span></td><td><b style="color:var(--red600)">Core loop does exactly this</b></td></tr>
+            <tr><td>Plain + regional language</td><td><span class="chip">Sec 5(3)/6(3)</span></td><td>Dense legal policy, English-first</td></tr>
+            <tr><td>Withdraw as easily as given</td><td><span class="chip">Sec 6(4)</span></td><td>No easy per-purpose withdrawal</td></tr>
+            <tr><td>Burden of proof of consent</td><td><span class="chip">Sec 6(10)</span></td><td>Self-declared DOB isn&rsquo;t provable</td></tr>
+            <tr><td>Erase on withdrawal / purpose served</td><td><span class="chip">Sec 8(7)</span></td><td>No minor-specific retention limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Current Experience &amp; gaps</span></div>
+  </section>
+
+  <!-- ============ 5 · DIVIDER — SOLUTION ============ -->
+  <section id="s6" class="slide divider">
+    <div class="big">01</div>
+    <div class="rh"><div class="brand" style="color:#8891AB"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg" style="color:#5B6480">05 / 12</div></div>
+    <div class="kicker safe" style="color:#3FE0CF;margin-bottom:16px;"><span class="bar" style="background:#3FE0CF"></span>The proposal</div>
+    <h2>A tiered gate that only activates for likely-minors —<br>then a genuinely usable safe mode.</h2>
+    <p style="margin-top:18px;">Most adults feel nothing. Verified minors get a compliant, safe experience. The company gets provable consent. Every step maps 1:1 to the statute — <b style="color:#fff">Sec 5, Sec 6, Sec 8(7), Sec 9, Sec 11–13.</b></p>
+  </section>
+
+  <!-- ============ 6 · PROPOSED SOLUTION ============ -->
+  <section id="s7" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">06 / 12</div></div>
+    <div style="margin-top:36px;">
+      <div class="kicker safe"><span class="bar"></span>Proposed Solution</div>
+      <h2 class="h" style="margin-top:12px;">Four proportionate steps → Child-Safe Mode → Parent Dashboard</h2>
+    </div>
+    <div class="flow" style="margin-top:22px;">
+      <div class="step"><div class="num">STEP 1 · Sec 6(1)</div><h4>Age declaration + assurance</h4><p>Declared DOB. If under-18 (or signals flag likely-minor), trigger a <b>light, tiered</b> assurance step. Most adults feel nothing.</p></div>
+      <div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></div>
+      <div class="step"><div class="num">STEP 2 · Sec 9(1)</div><h4>Verifiable parental consent</h4><p>Minor enters parent contact → parent verifies (OTP / DigiLocker-style) &amp; grants <b>granular, purpose-specific</b> consent. Logged &amp; timestamped for Sec 6(10).</p></div>
+      <div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></div>
+      <div class="step"><div class="num">STEP 3 · Sec 9(2)(3)</div><h4>Child-Safe Mode by default</h4><p>Behavioural recs <b>off</b>, targeted ads <b>off</b> (contextual only), history-profiling <b>off</b>. Still usable: search, subscriptions, topics.</p></div>
+      <div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></div>
+      <div class="step" style="background:var(--safetint);border-color:#BCEFE9;"><div class="num">STEP 4 · Sec 11–13, Sec 8(7)</div><h4>Parent Dashboard</h4><p>See data, <b>withdraw as easily as given</b> (Sec 6(4)), correct/erase (Sec 12), raise a grievance (Sec 13). Auto-erase on withdrawal (Sec 8(7)).</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:20px;margin-top:22px;flex:1;">
+      <div class="card">
+        <h3 style="font-size:14.5px;"><span class="ic safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>Why this over the alternatives</h3>
+        <table class="tbl" style="margin-top:6px;">
+          <tbody>
+            <tr><td style="width:44%"><b>Hard age-wall for everyone</b></td><td>Kills conversion, punishes adults, drives lying. <b style="color:var(--red600)">Rejected.</b></td></tr>
+            <tr><td><b>Do nothing / rely on YouTube Kids</b></td><td>Leaves most teens on the non-compliant main app. <b style="color:var(--red600)">Rejected.</b></td></tr>
+            <tr><td><b>Blanket re-consent pop-up</b></td><td>Not &ldquo;specific&rdquo;; solves neither verification nor Sec 9 bans. <b style="color:var(--red600)">Rejected.</b></td></tr>
+            <tr style="background:var(--safetint)"><td><b>Tiered gate + Safe Mode + Dashboard</b></td><td><b style="color:var(--safe600)">Chosen</b> — adults barely notice, minors are safe &amp; compliant, consent is provable.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft" style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:8px;">It solves both sides at once</div>
+        <p style="font-size:13px;color:var(--slate700);line-height:1.5;"><b class="hs">User problem</b> — parents get visibility &amp; control without becoming full-time gatekeepers; teens keep a working app.<br><br><b class="hl">Compliance need</b> — verifiable consent (Sec 9(1)), no tracking/targeted ads (Sec 9(3)), provable logs (Sec 6(10)), and a real rights &amp; erasure path (Sec 11–13, Sec 8(7)).</p>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Proposed Solution</span></div>
+  </section>
+
+  <!-- ============ 7 · METRICS + SUCCESS ============ -->
+  <section id="s8" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">07 / 12</div></div>
+    <div style="margin-top:36px;">
+      <div class="kicker"><span class="bar"></span>Metrics + Success Criteria</div>
+      <h2 class="h" style="margin-top:12px;">One number that says &ldquo;we&rsquo;re legally covered <span style="color:var(--safe600)">and</span> protecting kids&rdquo;</h2>
+    </div>
+    <div class="card" style="margin-top:20px;background:linear-gradient(120deg,#071B19,#0B0B10);border:none;color:#fff;padding:22px 26px;">
+      <div class="flex" style="justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3FE0CF;">★ North Star Metric</div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:6px;max-width:44ch;line-height:1.2;">% of active under-18 (India) users with <span style="color:#5EE7D8">valid, verified parental consent</span> <span style="color:#8891AB">AND</span> in a Sec 9-compliant state <span style="color:#FF8AA0">(personalisation &amp; targeted-ads off)</span></div>
+        </div>
+        <div style="text-align:right;flex:0 0 auto;padding-left:24px;"><div style="font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:700;color:#fff;">≥95%</div><div style="font-size:11.5px;color:#8891AB;">target within 2 quarters</div></div>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;flex:1;">
+      <div class="card">
+        <h3 style="font-size:14px;"><span class="ic safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></span>Supporting metrics</h3>
+        <ul class="ticks" style="margin-top:6px;"><li><b>Parental-consent completion rate</b> (started → granted) — funnel health.</li><li><b>Age-assurance pass rate &amp; median time</b> — friction proxy.</li><li><b>Consent-provability coverage</b> — % of minor accounts with a fully logged, auditable record (Sec 6(10)).</li></ul>
+        <div style="height:1px;background:var(--line2);margin:12px 0;"></div>
+        <h3 style="font-size:14px;"><span class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Guardrail metrics</h3>
+        <ul class="ticks" style="margin-top:6px;"><li><b>Adult false-flag rate</b> (18+ wrongly gated) + recovery time — protects the majority.</li><li><b>Minor retention</b> vs pre-launch — ensures compliance doesn&rsquo;t silently gut the product.</li></ul>
+      </div>
+      <div class="card soft">
+        <h3 style="font-size:14px;"><span class="ic slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 4 4L21 4"/></svg></span>Success criteria — measurable</h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+          <div class="statbox" style="padding:12px 14px;"><div class="n safe" style="font-size:22px;">≥95%</div><div class="l">Active under-18 in valid-consent + Sec 9 state, within 2 quarters</div></div>
+          <div class="statbox" style="padding:12px 14px;"><div class="n" style="font-size:22px;">100%</div><div class="l">New minor sign-ups gated at creation · auditable logs (Sec 6(10))</div></div>
+          <div class="statbox" style="padding:12px 14px;"><div class="n safe" style="font-size:22px;">≥70%</div><div class="l">Parental-consent completion rate</div></div>
+          <div class="statbox" style="padding:12px 14px;"><div class="n" style="font-size:22px;">&lt;1%</div><div class="l">Adult false-flag rate, &lt;24h recovery</div></div>
+        </div>
+        <p class="note" style="margin-top:10px;">Business guardrail: minor 28-day retention holds within ≤5% relative of pre-launch baseline.</p>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Metrics &amp; Success Criteria</span></div>
+  </section>
+
+  <!-- ============ 8 · DIAGNOSTIC ============ -->
+  <section id="s9" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">08 / 12</div></div>
+    <div style="margin-top:36px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div><div class="kicker"><span class="bar"></span>Diagnostic Thinking</div>
+      <h2 class="h" style="margin-top:12px;">NSM drops 15% at week 3 — and no release shipped</h2></div>
+      <div class="chip amber">First question: did the numerator or the denominator move?</div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:20px;margin-top:22px;flex:1;">
+      <div class="card" style="padding:16px 18px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:10px;">Hypothesis tree</div>
+        <div class="col" style="gap:9px;">
+          <div style="border-left:3px solid var(--slate400);padding:6px 0 6px 12px;"><b style="font-size:12.5px;color:var(--slate900)">A · Denominator shift</b><p style="font-size:11.3px;color:var(--slate600);line-height:1.4;">A new age-estimation model flags <b>more</b> under-18s → base grew, % fell. Not-yet-consented, but expected.</p></div>
+          <div style="border-left:3px solid var(--red);padding:6px 0 6px 12px;"><b style="font-size:12.5px;color:var(--slate900)">B · Numerator erosion</b><p style="font-size:11.3px;color:var(--slate600);line-height:1.4;"><b>B1</b> consent expiry/withdrawal wave · <b>B2</b> funnel breakage (OTP vendor outage, broken deep-link, regional-language render bug) · <b>B3</b> state-flip bug (personalisation silently re-enabled).</p></div>
+          <div style="border-left:3px solid var(--amber);padding:6px 0 6px 12px;"><b style="font-size:12.5px;color:var(--slate900)">C · Measurement</b><p style="font-size:11.3px;color:var(--slate600);line-height:1.4;">Logging or event-definition change miscounts &ldquo;valid consent.&rdquo;</p></div>
+          <div style="border-left:3px solid #94A3B8;padding:6px 0 6px 12px;"><b style="font-size:12.5px;color:var(--slate900)">D · External</b><p style="font-size:11.3px;color:var(--slate600);line-height:1.4;">School-holiday usage-mix shift changes the active-minor population; a regulatory/news event.</p></div>
+        </div>
+      </div>
+      <div class="col" style="gap:14px;">
+        <div class="card soft">
+          <h3 style="font-size:13.5px;"><span class="ic slate" style="width:26px;height:26px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 13l3-3 4 4 4-6"/></svg></span>Data I&rsquo;d analyse</h3>
+          <p style="font-size:11.5px;color:var(--slate600);line-height:1.45;margin-top:2px;">NSM split into numerator vs denominator · consent funnel step-by-step · verification-vendor error rates · cuts by platform / OS / app-version / region / language / age-cohort · deploy &amp; config-change log · event-schema diffs.</p>
+        </div>
+        <div class="card soft">
+          <h3 style="font-size:13.5px;"><span class="ic safe" style="width:26px;height:26px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>Root-cause &amp; next steps</h3>
+          <ul class="ticks" style="margin-top:4px;"><li>Confirm numerator vs denominator first (rules out A vs B).</li><li>Overlay drop&rsquo;s start-time on config / experiment / vendor logs.</li><li>Segment: concentrated (one version/region → bug) vs broad (behaviour/measurement).</li><li><b>Fix &amp; backfill</b> affected cohorts + re-prompt gently; if measurement → fix definition &amp; restate; <b>notify the DPO</b> given compliance stakes.</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Diagnostic Thinking</span></div>
+  </section>
+
+  <!-- ============ 9 · DASHBOARD ============ -->
+  <section id="s10" class="slide pad-tight">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">09 / 12</div></div>
+    <div style="margin-top:34px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div><div class="kicker safe"><span class="bar"></span>Dashboard</div>
+      <h2 class="h" style="margin-top:10px;">Compliance health monitor <span class="note" style="font-size:13px;font-weight:600;">· mock data</span></h2></div>
+      <div class="legend"><div class="k"><span class="sw" style="background:var(--safe)"></span>Compliant</div><div class="k"><span class="sw" style="background:var(--red)"></span>At-risk</div><div class="k"><span class="sw" style="background:var(--amber)"></span>In-progress</div></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px;flex:1;">
+      <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;">
+        <div class="flex" style="justify-content:space-between;align-items:baseline;">
+          <div><div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;">Main KPI · NSM — valid-consent + Sec 9-compliant minors</div>
+          <div class="flex" style="align-items:baseline;gap:10px;margin-top:2px;"><span style="font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;color:var(--ink);">93.4%</span><span class="chip safe">▲ 1.6 pts WoW</span><span class="note">target 95%</span></div></div>
+        </div>
+        <!-- trend chart -->
+        <svg viewBox="0 0 620 210" style="width:100%;height:auto;margin-top:8px;">
+          <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0FB5A6" stop-opacity=".22"/><stop offset="1" stop-color="#0FB5A6" stop-opacity="0"/></linearGradient></defs>
+          <!-- gridlines -->
+          <g stroke="#EEF0F5" stroke-width="1">
+            <line x1="40" y1="20" x2="610" y2="20"/><line x1="40" y1="65" x2="610" y2="65"/><line x1="40" y1="110" x2="610" y2="110"/><line x1="40" y1="155" x2="610" y2="155"/>
+          </g>
+          <g fill="#94A3B8" font-size="10" font-family="JetBrains Mono">
+            <text x="10" y="24">100</text><text x="16" y="69">80</text><text x="16" y="114">60</text><text x="16" y="159">40</text>
+          </g>
+          <!-- target line -->
+          <line x1="40" y1="31" x2="610" y2="31" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="566" y="28" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono">95% target</text>
+          <!-- area + line: weeks with a week-3 style dip then recovery -->
+          <path d="M40,150 L92,120 L144,96 L196,150 L248,138 L300,110 L352,92 L404,78 L456,70 L508,60 L560,52 L610,48 L610,180 L40,180 Z" fill="url(#area)"/>
+          <path d="M40,150 L92,120 L144,96 L196,150 L248,138 L300,110 L352,92 L404,78 L456,70 L508,60 L560,52 L610,48" fill="none" stroke="#0FB5A6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- dip marker -->
+          <circle cx="196" cy="150" r="4.5" fill="#fff" stroke="#FF0033" stroke-width="2.6"/>
+          <text x="150" y="172" fill="#E4002B" font-size="10" font-weight="700" font-family="Inter">wk3 −15% (vendor bug)</text>
+          <circle cx="610" cy="48" r="4.5" fill="#0FB5A6" stroke="#fff" stroke-width="2"/>
+          <g fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono"><text x="34" y="198">W1</text><text x="188" y="198">W4</text><text x="342" y="198">W7</text><text x="497" y="198">W10</text><text x="596" y="198">W12</text></g>
+        </svg>
+        <div class="flex" style="gap:10px;margin-top:4px;">
+          <div class="statbox" style="flex:1;padding:11px 13px;"><div class="n safe" style="font-size:20px;">71%</div><div class="l">Consent completion</div></div>
+          <div class="statbox" style="flex:1;padding:11px 13px;"><div class="n" style="font-size:20px;">38s</div><div class="l">Assurance median time</div></div>
+          <div class="statbox" style="flex:1;padding:11px 13px;"><div class="n" style="font-size:20px;">99.2%</div><div class="l">Provability coverage</div></div>
+          <div class="statbox" style="flex:1;padding:11px 13px;"><div class="n" style="font-size:20px;color:var(--amber)">0.6%</div><div class="l">Adult false-flag</div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:4px;">Segmentation · by age cohort</div>
+        <table class="tbl" style="margin-top:4px;">
+          <thead><tr><th>Cohort</th><th>Consent</th><th>Compliant</th><th>False-flag</th></tr></thead>
+          <tbody>
+            <tr><td><b>&lt;13</b></td><td>76%</td><td><span class="chip safe">95%</span></td><td>0.4%</td></tr>
+            <tr><td><b>13–15</b></td><td>72%</td><td><span class="chip safe">93%</span></td><td>0.6%</td></tr>
+            <tr><td><b>16–17</b></td><td>66%</td><td><span class="chip amber">91%</span></td><td>1.1%</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:6px;">16–17 shows the classic pattern: harder to get consent, more likely to resist/bypass.</p>
+        <div style="height:1px;background:var(--line2);margin:12px 0 10px;"></div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:8px;">By platform</div>
+        <div class="col" style="gap:9px;">
+          <div><div class="flex" style="justify-content:space-between;font-size:11.5px;color:var(--slate600);font-weight:600;"><span>Android</span><span>94%</span></div><div style="height:7px;background:#EEF0F5;border-radius:4px;margin-top:3px;overflow:hidden;"><div style="width:94%;height:100%;background:var(--safe);border-radius:4px;"></div></div></div>
+          <div><div class="flex" style="justify-content:space-between;font-size:11.5px;color:var(--slate600);font-weight:600;"><span>iOS</span><span>95%</span></div><div style="height:7px;background:#EEF0F5;border-radius:4px;margin-top:3px;overflow:hidden;"><div style="width:95%;height:100%;background:var(--safe);border-radius:4px;"></div></div></div>
+          <div><div class="flex" style="justify-content:space-between;font-size:11.5px;color:var(--slate600);font-weight:600;"><span>Smart TV</span><span>88%</span></div><div style="height:7px;background:#EEF0F5;border-radius:4px;margin-top:3px;overflow:hidden;"><div style="width:88%;height:100%;background:var(--amber);border-radius:4px;"></div></div></div>
+          <div><div class="flex" style="justify-content:space-between;font-size:11.5px;color:var(--slate600);font-weight:600;"><span>Web</span><span>90%</span></div><div style="height:7px;background:#EEF0F5;border-radius:4px;margin-top:3px;overflow:hidden;"><div style="width:90%;height:100%;background:var(--safe);border-radius:4px;"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Dashboard (mock data)</span></div>
+  </section>
+
+  <!-- ============ 10 · ROLLOUT ============ -->
+  <section id="s11" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">10 / 12</div></div>
+    <div style="margin-top:36px;">
+      <div class="kicker"><span class="bar"></span>Rollout Plan</div>
+      <h2 class="h" style="margin-top:12px;">Ship compliance to everyone; A/B-test only the experience around it</h2>
+    </div>
+    <!-- ramp -->
+    <div class="flex" style="margin-top:24px;align-items:stretch;gap:0;">
+      <div class="step" style="flex:1;padding:14px 16px;background:var(--soft);border:1px solid var(--line2);border-radius:12px 0 0 12px;"><div class="num" style="color:var(--slate500);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;">RING 0</div><h4 style="font-size:13px;font-weight:800;margin:3px 0 3px;">Internal + dogfood</h4><p style="font-size:11px;color:var(--slate600);line-height:1.35;">New sign-ups first (clean gate). Instrument everything.</p></div>
+      <div class="arrow" style="flex:0 0 22px;display:grid;place-items:center;color:var(--slate400)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></div>
+      <div class="step" style="flex:1;padding:14px 16px;background:var(--soft);border:1px solid var(--line2);"><div class="num" style="color:var(--slate500);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;">RING 1</div><h4 style="font-size:13px;font-weight:800;margin:3px 0 3px;">1% India minors</h4><p style="font-size:11px;color:var(--slate600);line-height:1.35;">By region/language. Watch funnel + guardrails.</p></div>
+      <div class="arrow" style="flex:0 0 22px;display:grid;place-items:center;color:var(--slate400)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></div>
+      <div class="step" style="flex:1;padding:14px 16px;background:var(--soft);border:1px solid var(--line2);"><div class="num" style="color:var(--slate500);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;">RING 2–3</div><h4 style="font-size:13px;font-weight:800;margin:3px 0 3px;">10% → 50%</h4><p style="font-size:11px;color:var(--slate600);line-height:1.35;">Hold advance if false-flag &gt;1% or completion &lt;target.</p></div>
+      <div class="arrow" style="flex:0 0 22px;display:grid;place-items:center;color:var(--slate400)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></div>
+      <div class="step" style="flex:1;padding:14px 16px;background:var(--safetint);border:1px solid #BCEFE9;border-radius:0 12px 12px 0;"><div class="num" style="color:var(--safe600);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;">RING 4</div><h4 style="font-size:13px;font-weight:800;margin:3px 0 3px;">100% + backfill</h4><p style="font-size:11px;color:var(--slate600);line-height:1.35;">Back-fill existing minors with a grace period + reminders before enforcing.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1.15fr;gap:20px;margin-top:22px;flex:1;">
+      <div class="card">
+        <h3 style="font-size:14px;"><span class="ic slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>How I&rsquo;d validate</h3>
+        <ul class="ticks" style="margin-top:4px;"><li>Monitor NSM, funnel &amp; both guardrails at every ring.</li><li>Quasi-experiment via <b>phased ramp + geography holdback</b> for aggregate impact.</li><li>Qualitative parent testing on consent copy &amp; language.</li></ul>
+      </div>
+      <div class="card" style="border-color:#FCD9D9;background:linear-gradient(180deg,#FFF7F8,#fff);">
+        <h3 style="font-size:14px;"><span class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>The A/B caveat that matters</h3>
+        <p style="font-size:12.5px;color:var(--slate700);line-height:1.5;margin-top:2px;">Compliance itself is <b class="hl">not A/B-testable</b> — you cannot leave a control group of children non-compliant; that&rsquo;s an ongoing breach. So:</p>
+        <ul class="ticks red" style="margin-top:8px;"><li>Ship the <b>compliant state to 100%</b> as the baseline — never an experiment arm.</li><li>A/B-test only the <b>wrapper</b>: consent copy, layout, language prompts, reminder cadence, assurance method.</li><li>Measure completion &amp; time-to-complete — <b>never</b> compliance-on/off.</li></ul>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Rollout Plan</span></div>
+  </section>
+
+  <!-- ============ 11 · RISKS ============ -->
+  <section id="s12" class="slide">
+    <div class="rh"><div class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg">11 / 12</div></div>
+    <div style="margin-top:36px;">
+      <div class="kicker"><span class="bar"></span>Risks &amp; Trade-offs</div>
+      <h2 class="h" style="margin-top:12px;">What I&rsquo;m trading, and what I accept</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;">
+      <div class="card"><h3 style="font-size:14px;"><span class="ic slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm0-12a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/><path d="M8 8v8m8-8c0 5-8 3-8 8"/></svg></span>Engineering complexity</h3><p style="font-size:12px;color:var(--slate600);line-height:1.45;margin-top:2px;">Age-assurance model, verification-vendor integration, a <b>per-purpose consent ledger</b>, and a recommendation/ad-serving path that respects a &ldquo;child-safe&rdquo; flag in real time. The ledger + flag-propagation is the hard part.</p></div>
+      <div class="card"><h3 style="font-size:14px;"><span class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l3-3 4 3 5-7"/></svg></span>Business impact</h3><p style="font-size:12px;color:var(--slate600);line-height:1.45;margin-top:2px;">Turning off personalisation + targeted ads for minors reduces watch-time &amp; ad revenue on that segment; consent steps can dent minor sign-up conversion. <b>Accepted</b> as the cost of Sec 9 vs ₹200 cr risk.</p></div>
+      <div class="card"><h3 style="font-size:14px;"><span class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>User impact</h3><p style="font-size:12px;color:var(--slate600);line-height:1.45;margin-top:2px;">Friction for parents; risk of adults mis-flagged. <b>Mitigated</b> by tiering (most adults untouched) &amp; fast, self-serve recovery under 24h.</p></div>
+      <div class="card"><h3 style="font-size:14px;"><span class="ic safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>Edge cases handled by design</h3><p style="font-size:12px;color:var(--slate600);line-height:1.45;margin-top:2px;">Parent ignores consent → limited/no-processing state, not a hard block on basic viewing. Child turns 18 → re-consent transition. Deletion → auto-erase + downstream processor erase (Sec 8(7)(b)). Shared TV → profile-level assurance.</p></div>
+    </div>
+    <div class="card soft" style="margin-top:16px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--slate400);text-transform:uppercase;margin-bottom:8px;">Trade-offs I explicitly accepted</div>
+      <div class="flex" style="gap:10px;flex-wrap:wrap;">
+        <span class="chip slate">Some adult friction &rarr; to protect children</span>
+        <span class="chip slate">Minor-segment revenue &rarr; for compliance + trust</span>
+        <span class="chip slate">Higher eng. cost of a provable ledger &rarr; because Sec 6(10) puts burden of proof on us</span>
+        <span class="chip slate">Usable-but-limited minor experience &rarr; over a hard wall</span>
+      </div>
+    </div>
+    <div class="footy"><span>Guardian Mode — DPDP Act 2023</span><span>Risks &amp; Trade-offs</span></div>
+  </section>
+
+  <!-- ============ 12 · CLOSE ============ -->
+  <section id="s13" class="slide divider" style="background:linear-gradient(135deg,#071B19,#0B0B10 60%);">
+    <div class="rh"><div class="brand" style="color:#8891AB"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 15V9l5 3-5 3Z"/></svg></span>Guardian Mode · YouTube × DPDP</div><div class="pg" style="color:#5B6480">12 / 12</div></div>
+    <div class="kicker safe" style="color:#3FE0CF;margin-bottom:16px;"><span class="bar" style="background:#3FE0CF"></span>In one line</div>
+    <h2 style="max-width:26ch;">Make the safe path the default path — and make consent something a parent can actually give.</h2>
+    <div class="flex" style="gap:36px;margin-top:26px;flex-wrap:wrap;">
+      <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7C86A0;font-weight:700;margin-bottom:6px;">Prototype</div><div style="font-size:15px;color:#EAECF4;font-weight:600;">Clickable happy-path · declaration → assurance → parental consent → Child-Safe Mode → Parent Dashboard</div></div>
+      <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7C86A0;font-weight:700;margin-bottom:6px;">Grounded in</div><div style="font-size:15px;color:#EAECF4;font-weight:600;">DPDP Act 2023 · Sec 5, Sec 6, Sec 8(7), Sec 9, Sec 10, Sec 11–13</div></div>
+      <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7C86A0;font-weight:700;margin-bottom:6px;">What I&rsquo;d validate next</div><div style="font-size:15px;color:#EAECF4;font-weight:600;">Real consent-completion &amp; false-flag rates in Ring 1</div></div>
+    </div>
+    <p style="margin-top:30px;color:#7C86A0;font-size:13px;">Thank you — Guardian Mode · Product Thinking Deck for Team Vedantu.</p>
+  </section>
+
+</div>
+</body>
+</html>
